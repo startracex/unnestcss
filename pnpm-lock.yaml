@@ -185,8 +185,8 @@ importers:
         specifier: 4.68.0
         version: 4.68.0
       rollup-plugin-oxc:
-        specifier: 0.8.0
-        version: 0.8.0(rollup@4.68.0)(typescript@7.0.2)
+        specifier: 0.9.0
+        version: 0.9.0(rollup@4.68.0)
       typescript:
         specifier: 7.0.2
         version: 7.0.2
@@ -1258,6 +1258,9 @@ packages:
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
     os: [darwin]
 
+  get-tsconfig@4.14.3:
+    resolution: {integrity: sha512-++QEw4DIY7WGoukz+/+A/8dGYPT9l9yIadnmSgZ8Rjr3YVSVDipQSO9CdnJo9ePqFqUUqh+wk9uIaoiAwsiPkA==}
+
   lefthook-android-arm64@2.2.2:
     resolution: {integrity: sha512-wb9rQQFLX7u1dJLxvMrq9VUfMYi5kxM7tJQ6Y4mWEOwaU+SmIm2wjoT/nromKq27Y8fh2Qd7FgCD3G1wfW8CnQ==}
     cpu: [arm64]
@@ -1454,13 +1457,16 @@ packages:
     resolution: {integrity: sha512-LJlKCCAUFKOuZxipUdYw1NzIITEsPcgyOG9LkvRJvuKj/bRzbuRY0ARXvL0pWGpsZvn8jku+LMep2eU0seHp8g==}
     engines: {node: ^10 || ^12 || >=14}
 
+  resolve-pkg-maps@1.0.0:
+    resolution: {integrity: sha512-seS2Tj26TBVOC2NIc2rOe2y2ZO7efxITtLZcGSOnHHNOQ7CkiUBfw0Iw2ck6xkIhPwLhKNLS8BO+hEpngQlqzw==}
+
   rolldown@1.2.16:
     resolution: {integrity: sha512-bWvlMpFKiTfDKfnK7FC2MPgPeWCf/Kpwsq49ApdW+FQaBZb6O6dZ4MAPbPUjp7hYQrw/RobqCzn64BRrQecGHw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
-  rollup-plugin-oxc@0.8.0:
-    resolution: {integrity: sha512-JPbZ9BcnXyKXTndbbjAnd1VgYKcEzV6v2quUFc+VB36R3XqG+2l+KTfZciT0gY41p+c/RNkKBPcU8Ndz1peO9g==}
+  rollup-plugin-oxc@0.9.0:
+    resolution: {integrity: sha512-mE8YpLgQY4UV7BH8QogiY7sIPoB8rPO2Vo5eQmTWVEvfPEmW6FRmQUqDADEPgu1jbm7mgUkXZbXnRfH+kgBpbA==}
 
   rollup@4.68.0:
     resolution: {integrity: sha512-BIHWnc1Qjdy+WLfOdcSd67sxO4iW6pTnhdZosg+7ywSaiMWxxzKldkkNpUJqeXYAiJzyB14P2cIjqC6tlb6xzw==}
@@ -1489,17 +1495,6 @@ packages:
   tinypool@2.2.0:
     resolution: {integrity: sha512-jBrmx4lYmaC9k/mgPbylxs7kBUxHtD8256up+HjLaDFfXScKJQyil+SWXSvhAtT7XHo+yTVlpB81PGmHP8oLSQ==}
     engines: {node: ^20.0.0 || >=22.0.0}
-
-  tsconfck@3.1.6:
-    resolution: {integrity: sha512-ks6Vjr/jEw0P1gmOVwutM3B7fWxoWBL2KRDb1JfqGVawBmO5UsvmWOQFGHBPl5yxYz4eERr19E6L7NMv+Fej4w==}
-    engines: {node: ^18 || >=20}
-    deprecated: unmaintained
-    hasBin: true
-    peerDependencies:
-      typescript: ^5.0.0
-    peerDependenciesMeta:
-      typescript:
-        optional: true
 
   tsconfig-migrate@0.3.0:
     resolution: {integrity: sha512-ZiYhSZmFXfO+H+n2RkhLGxLqp4XvRnOEvPjt5B/4a5QvyfN5dsKzwloA7MuwiP5mEBZXz6NaRe8pUq2jvRdxSA==}
@@ -2176,6 +2171,10 @@ snapshots:
   fsevents@2.3.3:
     optional: true
 
+  get-tsconfig@4.14.3:
+    dependencies:
+      resolve-pkg-maps: 1.0.0
+
   lefthook-android-arm64@2.2.2:
     optional: true
 
@@ -2402,6 +2401,8 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.2.2
 
+  resolve-pkg-maps@1.0.0: {}
+
   rolldown@1.2.16:
     dependencies:
       '@oxc-project/types': 0.156.0
@@ -2423,17 +2424,16 @@ snapshots:
       '@rolldown/binding-win32-arm64-msvc': 1.2.16
       '@rolldown/binding-win32-x64-msvc': 1.2.16
 
-  rollup-plugin-oxc@0.8.0(rollup@4.68.0)(typescript@7.0.2):
+  rollup-plugin-oxc@0.9.0(rollup@4.68.0):
     dependencies:
       '@rollup/pluginutils': 5.5.1(rollup@4.68.0)
+      get-tsconfig: 4.14.3
       oxc-minify: 0.157.0
       oxc-resolver: 11.24.2
       oxc-transform: 0.157.0
-      tsconfck: 3.1.6(typescript@7.0.2)
       tsconfig-migrate: 0.3.0
     transitivePeerDependencies:
       - rollup
-      - typescript
 
   rollup@4.68.0:
     dependencies:
@@ -2481,10 +2481,6 @@ snapshots:
       picomatch: 4.0.7
 
   tinypool@2.2.0: {}
-
-  tsconfck@3.1.6(typescript@7.0.2):
-    optionalDependencies:
-      typescript: 7.0.2
 
   tsconfig-migrate@0.3.0: {}
 
